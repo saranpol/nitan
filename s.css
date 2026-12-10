@@ -40,3 +40,4 @@ details { border-top: 1px solid #EDE4CF; padding: 10px 0; } summary { cursor: po
 .foot { text-align: center; color: var(--muted); font-size: 14px; padding: 18px 0 40px; } .foot a { color: inherit; }
 .form label { display: block; margin: 0 0 12px; font-weight: 500; } .form input, .form textarea, .form select { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 2px solid #E3DAC5; border-radius: 12px; font: 400 17px Kanit, sans-serif; background: #fff; }
 .summary { background: #F3ECDC; border-radius: 14px; padding: 12px 14px; font-size: 16px; }
+.freepv { margin-top: 16px; border: 2px dashed #E8B94A; border-radius: 16px; padding: 14px 16px; background: #FFF7E0; } .freepv h3 { margin: 0 0 4px; font-size: 21px; } .freepv p { margin: 0 0 10px; }
