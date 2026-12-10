@@ -1,0 +1,42 @@
+:root { --night: #141B44; --night2: #2B3576; --gold: #FFD45C; --cream: #FFF6DC; --ink: #2A2340; --card: #FFFBF1; --muted: #6B6580; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Kanit, system-ui, sans-serif; color: var(--ink); background: #F6F0E2; line-height: 1.6; font-size: 17px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+.hero { background: radial-gradient(ellipse at 70% 0%, #3A4690 0%, var(--night) 60%); color: var(--cream); padding: 26px 0 30px; }
+.pill { display: inline-block; background: rgba(255, 212, 92, .16); border: 1px solid rgba(255, 212, 92, .5); color: #FFE7A0; border-radius: 99px; padding: 4px 14px; font-size: 15px; }
+h1 { font-family: Mali, Kanit, sans-serif; font-size: 40px; line-height: 1.2; margin: 14px 0 8px; }
+h1 span { color: var(--gold); }
+.lead { font-size: 18px; margin: 0 0 16px; color: #EDE6CF; }
+.player { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); background: #000; }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.snd { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); border: 0; border-radius: 99px; padding: 10px 20px; font: 600 17px Kanit, sans-serif; background: var(--gold); color: var(--ink); cursor: pointer; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+.cap { font-size: 14px; color: #CFC8E6; margin: 10px 2px 0; }
+.card { background: var(--card); border-radius: 20px; padding: 22px 20px; margin: 22px 0; box-shadow: 0 2px 10px rgba(40, 30, 80, .07); }
+h2 { font-size: 24px; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 12px; }
+.why { padding-left: 0; list-style: none; } .why li { margin: 8px 0; }
+.bgrid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 760px) { .bgrid { grid-template-columns: 300px 1fr; } .preview { position: sticky; top: 12px; align-self: start; } }
+.preview { background: linear-gradient(var(--night), var(--night2)); border-radius: 18px; padding: 12px; text-align: center; color: var(--cream); }
+.avatar svg { width: 100%; height: auto; max-height: 300px; }
+.ptitle { font-family: Mali, Kanit, sans-serif; font-size: 26px; line-height: 1.2; } .ptitle small { font-size: 17px; color: #FFE7A0; }
+.opts label { display: block; font-weight: 500; margin: 0 0 10px; }
+.opts input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 2px solid #E3DAC5; border-radius: 12px; font: 400 17px Kanit, sans-serif; background: #fff; }
+fieldset { border: 0; padding: 0; margin: 0 0 10px; } legend { font-weight: 500; margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.chips button { border: 2px solid #E3DAC5; background: #fff; border-radius: 99px; padding: 6px 13px; font: 400 16px Kanit, sans-serif; cursor: pointer; color: var(--ink); }
+.chips button.on { border-color: var(--ink); background: #FFE9A6; font-weight: 600; }
+.chips.sw button { width: 40px; height: 40px; padding: 0; background: var(--c); }
+.chips.sw button.on { outline: 3px solid var(--ink); outline-offset: 2px; background: var(--c); }
+.prices { display: grid; grid-template-columns: 1fr; gap: 14px; } @media (min-width: 700px) { .prices { grid-template-columns: 1fr 1fr; } }
+.price { position: relative; margin: 0; } .price h3 { margin: 0; font-size: 22px; } .amt { font-size: 44px; font-weight: 600; color: #C2562F; line-height: 1.1; }
+.price ul { padding-left: 20px; } .price li { margin: 6px 0; }
+.tag { position: absolute; right: 16px; top: 16px; background: var(--gold); border-radius: 99px; padding: 2px 12px; font-size: 14px; font-weight: 600; }
+.btn { display: block; text-align: center; text-decoration: none; background: #E8692C; color: #fff; font-weight: 600; font-size: 20px; padding: 13px; border-radius: 14px; }
+.btn.alt { background: var(--ink); }
+.paynote { font-size: 14px; color: var(--muted); text-align: center; margin: 8px 0 0; }
+.promise ul, .how ol { margin: 0; padding-left: 22px; } .promise ul { list-style: none; padding-left: 0; } .promise li, .how li { margin: 6px 0; }
+details { border-top: 1px solid #EDE4CF; padding: 10px 0; } summary { cursor: pointer; font-weight: 500; } details p { margin: 8px 0 0; color: #4A4560; }
+.foot { text-align: center; color: var(--muted); font-size: 14px; padding: 18px 0 40px; } .foot a { color: inherit; }
+.form label { display: block; margin: 0 0 12px; font-weight: 500; } .form input, .form textarea, .form select { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 2px solid #E3DAC5; border-radius: 12px; font: 400 17px Kanit, sans-serif; background: #fff; }
+.summary { background: #F3ECDC; border-radius: 14px; padding: 12px 14px; font-size: 16px; }
