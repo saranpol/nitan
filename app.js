@@ -2,7 +2,7 @@
 // Choices stay in this browser (localStorage) and travel to paid.html; nothing is sent anywhere until the parent
 // presses "send" there (a mailto). Stripe only gets an ASCII code of the look in client_reference_id.
 (function () {
-  const PAY = { '390': 'PAY390_URL', '690': 'PAY690_URL' };   // Stripe Payment Links (FaFan), filled at publish time
+  const PAY = { '199': 'https://buy.stripe.com/7sY9AS5Sq0Mf8GR4Oj4ZG0e', '390': 'https://buy.stripe.com/eVq6oGcgO7aDaOZ3Kf4ZG0f' };   // Stripe Payment Links (FaFan), filled at publish time
   // Orders closed (10 Dec: the cold-parent gate said NO in all 3 rounds; Payment Links deactivated). publish_site.py fills
   // the links only while ~/.config/aitoldyou/clients/nitan/stripe_links.tsv exists; without it the page is a demo.
   const OPEN = /^https:/.test(PAY['390']);
@@ -16,7 +16,7 @@
   b.addEventListener('click', () => { v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); b.style.display = 'none'; hit('sound'); });
 
   // builder
-  const DEF = { name: '', say: '', kid: 'girl', hair: 'pigtails', hairColor: 'black', skin: '1', pj: 'sky', pattern: 'stars', glasses: '0', pal: 'elephant', carer: 'แม่', carerOther: '' };
+  const DEF = { name: '', say: '', detail: '', kid: 'girl', hair: 'pigtails', hairColor: 'black', skin: '1', pj: 'sky', pattern: 'stars', glasses: '0', pal: 'elephant', carer: 'แม่', carerOther: '' };
   let st = Object.assign({}, DEF);
   try { st = Object.assign(st, JSON.parse(localStorage.getItem('nitan') || '{}')); } catch (_) {}
   const f = document.getElementById('opts');
@@ -36,7 +36,7 @@
     if (!touched) { touched = true; hit('build'); }
     draw();
   }));
-  ['name', 'say', 'carerOther'].forEach((k) => { f[k].value = st[k] || ''; f[k].addEventListener('input', () => { st[k] = f[k].value; draw(); }); });
+  ['name', 'say', 'carerOther', 'detail'].forEach((k) => { f[k].value = st[k] || ''; f[k].addEventListener('input', () => { st[k] = f[k].value; draw(); }); });
   draw();
 
   // free name preview (gate round 2: parents pay only after hearing their own child's name): a mailto, no payment
@@ -45,9 +45,9 @@
     e.preventDefault();
     if (!st.name.trim()) { f.name.focus(); f.name.placeholder = 'ใส่ชื่อเล่นของลูกก่อนนะครับ'; return; }
     const carer = (st.carerOther || st.carer || 'แม่').trim();
-    const order = { name: st.name.trim(), say: (st.say || '').trim(), kid: st.kid, carer, pal: st.pal, look: look() };
+    const order = { name: st.name.trim(), say: (st.say || '').trim(), kid: st.kid, carer, pal: st.pal, look: look(), detail: (st.detail || '').trim() };
     hit('preview');
-    const body = ['ขอคลิปตัวอย่างฟรี 15 วินาที', 'ชื่อเล่น: ' + order.name, order.say ? 'อ่านว่า: ' + order.say : '', 'เป็น: ' + T.kid[st.kid], 'ตุ๊กตา: ' + T.pal[st.pal], 'คนกล่อมนอน: ' + carer, '', '(สำหรับระบบ อย่าลบบรรทัดนี้) PREVIEW ' + JSON.stringify(order)].join('\n');
+    const body = ['ขอคลิปตัวอย่างฟรี 15 วินาที', 'ชื่อเล่น: ' + order.name, order.say ? 'อ่านว่า: ' + order.say : '', 'เป็น: ' + T.kid[st.kid], 'ตุ๊กตา: ' + T.pal[st.pal], 'คนกล่อมนอน: ' + carer, order.detail ? 'เรื่องจริงของบ้าน: ' + order.detail : '', '', '(สำหรับระบบ อย่าลบบรรทัดนี้) PREVIEW ' + JSON.stringify(order)].join('\n');
     location.href = 'mailto:saran.pol@gmail.com?subject=' + encodeURIComponent('ขอตัวอย่างชื่อลูก: ' + order.name) + '&body=' + encodeURIComponent(body);
   });
 
