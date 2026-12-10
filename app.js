@@ -1,0 +1,48 @@
+// nitan.fa.fan: sample player (muted autoplay, tap for sound), avatar builder, pay buttons.
+// Choices stay in this browser (localStorage) and travel to paid.html; nothing is sent anywhere until the parent
+// presses "send" there (a mailto). Stripe only gets an ASCII code of the look in client_reference_id.
+(function () {
+  const PAY = { '390': 'PAY390_URL', '690': 'PAY690_URL' };   // Stripe Payment Links (FaFan), filled at publish time
+  const q = new URLSearchParams(location.search);
+  const hit = (e) => { try { if (q.has('nc')) return; const k = 'n_' + e; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); fetch('https://abacus.jasoncameron.dev/hit/fafan-nitan/' + e, { keepalive: true }).catch(() => {}); } catch (_) {} };
+  hit('open');
+
+  // player
+  const v = document.getElementById('vid'), b = document.getElementById('snd');
+  b.addEventListener('click', () => { v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); b.style.display = 'none'; hit('sound'); });
+
+  // builder
+  const DEF = { name: '', say: '', kid: 'girl', hair: 'pigtails', hairColor: 'black', skin: '1', pj: 'sky', pattern: 'stars', glasses: '0', pal: 'elephant', carer: 'แม่', carerOther: '' };
+  let st = Object.assign({}, DEF);
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem('nitan') || '{}')); } catch (_) {}
+  const f = document.getElementById('opts');
+  const look = () => ({ skin: +st.skin, hair: st.hair, hairColor: st.hairColor, pj: st.pj, pattern: st.pattern, glasses: st.glasses === '1' });
+  const draw = () => {
+    document.getElementById('avatar').innerHTML = window.nitanAvatarSVG(look(), st.pal);
+    const nm = st.name.trim() || 'ชื่อลูก';
+    document.getElementById('pname').textContent = nm;
+    document.querySelectorAll('.nm').forEach((e) => { e.textContent = nm; });
+    document.querySelectorAll('.chips').forEach((c) => c.querySelectorAll('button').forEach((x) => x.classList.toggle('on', st[c.dataset.k] === x.dataset.v && !(c.dataset.k === 'carer' && st.carerOther))));
+    localStorage.setItem('nitan', JSON.stringify(st));
+  };
+  let touched = false;
+  document.querySelectorAll('.chips').forEach((c) => c.addEventListener('click', (e) => {
+    const x = e.target.closest('button'); if (!x) return;
+    st[c.dataset.k] = x.dataset.v; if (c.dataset.k === 'carer') { st.carerOther = ''; f.carerOther.value = ''; }
+    if (!touched) { touched = true; hit('build'); }
+    draw();
+  }));
+  ['name', 'say', 'carerOther'].forEach((k) => { f[k].value = st[k] || ''; f[k].addEventListener('input', () => { st[k] = f[k].value; draw(); }); });
+  draw();
+
+  // pay
+  const CARER = { 'แม่': 'mom', 'พ่อ': 'dad', 'ยาย': 'yai', 'ย่า': 'ya', 'ตา': 'ta', 'ปู่': 'pu' };
+  document.querySelectorAll('.pay').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!st.name.trim()) { document.getElementById('build').scrollIntoView({ behavior: 'smooth' }); f.name.focus(); f.name.placeholder = 'ใส่ชื่อเล่นของลูกก่อนนะครับ'; return; }
+    st.pkg = a.dataset.p; st.at = new Date().toISOString(); localStorage.setItem('nitan', JSON.stringify(st));
+    const code = ['v1', st.kid, st.hair, st.hairColor, 's' + st.skin, st.pj, st.pattern, 'g' + st.glasses, st.pal, st.carerOther ? 'other' : (CARER[st.carer] || 'other'), 'p' + st.pkg].join('_');
+    hit('pay' + a.dataset.p);
+    location.href = PAY[a.dataset.p] + '?client_reference_id=' + encodeURIComponent(code);
+  }));
+})();
