@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นิทานก่อนนอน ที่ลูกเป็นพระเอก · การ์ตูนนิทานใส่ชื่อลูก ส่งใน 24 ชม.</title>
+<meta name="description" content="การ์ตูนนิทานก่อนนอนภาษาไทย ยาว 4 นาที ลูกเป็นตัวเอก มีชื่อเล่นของลูกในเรื่อง ตัวการ์ตูนหน้าตาแบบที่คุณเลือก ไม่ต้องส่งรูปลูก ส่งไฟล์ภายใน 24 ชม. ของขวัญวันเด็ก">
+<link rel="canonical" href="https://nitan.fa.fan/">
+<meta property="og:title" content="นิทานก่อนนอน ที่ลูกเป็นพระเอก">
+<meta property="og:description" content="การ์ตูนนิทาน 4 นาที ใส่ชื่อเล่นลูก ตัวการ์ตูนแบบที่คุณเลือก ส่งใน 24 ชม. เริ่ม ฿390">
+<meta property="og:image" content="https://nitan.fa.fan/v/og.jpg">
+<meta property="og:url" content="https://nitan.fa.fan/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Mali:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="pill">🎁 ของขวัญวันเด็ก เสาร์ 9 ม.ค. · สั่งวันนี้ ได้ภายใน 24 ชม.</div>
+    <h1>นิทานก่อนนอน<br><span>ที่ลูกเป็นพระเอก</span></h1>
+    <p class="lead">การ์ตูนนิทานภาษาไทยยาวราว 4 นาที ที่ได้ยิน<b>ชื่อเล่นของลูก</b>ตลอดเรื่อง ตัวการ์ตูนหน้าตา ทรงผม ชุดนอน และตุ๊กตาตัวโปรด<b>แบบที่คุณเลือกเอง</b> ไม่ต้องส่งรูปลูก</p>
+    <div class="player" id="player">
+      <video id="vid" src="v/sample.mp4" poster="v/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button id="snd" class="snd">🔊 แตะเพื่อฟังพร้อมเสียง</button>
+    </div>
+    <p class="cap">ตัวอย่างจริงทั้งเรื่อง: “ข้าวหอม กับดาวน้อยที่กลัวมืด” (ชื่อสมมติ) · ภาพนี้เปลี่ยนตามตัวเลือกของคุณ เสียงเล่าเรียกชื่อลูกคุณแทน</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card story">
+    <h2>เรื่อง “ดาวน้อยที่กลัวมืด” (3–6 ขวบ)</h2>
+    <p>คืนหนึ่งลูกนับดาวที่หน้าต่างได้แค่สี่ดวง ดาวดวงที่ห้าตกลงมาซ่อนตัวร้องไห้อยู่ในกล่องของเล่น เพราะ… ดาวก็กลัวมืด ลูกลองชูดาวกลับขึ้นฟ้าแต่ไม่สำเร็จ แล้วนึกออกว่าเวลาตัวเองกลัว คนที่บ้านจะกอดและพาหายใจช้าๆ ลูกเลยพาดาวน้อย (และตุ๊กตาตัวโปรด) หายใจไปด้วยกัน จนดาวสว่างพอจะลอยกลับบ้าน</p>
+    <ul class="why">
+      <li>🌙 <b>ช่วยเรื่องกลัวมืดได้จริง:</b> ท้ายเรื่องชวนลูกหายใจเข้า-ออกช้าๆ ตามดาวน้อย เป็นพิธีก่อนนอนที่ใช้ต่อได้ทุกคืน</li>
+      <li>👪 <b>ใส่คนที่กล่อมลูกนอนได้:</b> แม่ พ่อ ยาย ย่า ตา ปู่ หรือชื่อที่ลูกเรียก</li>
+      <li>🧸 <b>สัตว์ตัวโปรด</b> เป็นตุ๊กตาคู่ใจในเรื่อง: ช้าง กระต่าย แมว หมี หมา หรือไดโนเสาร์</li>
+    </ul>
+  </section>
+
+  <section class="card builder" id="build">
+    <h2>ออกแบบตัวการ์ตูนของลูก</h2>
+    <p class="sub">ลองเลือกดูได้เลย ฟรี ไม่ต้องจ่ายก่อน ภาพนี้คือหน้าตาที่ลูกจะเป็นในการ์ตูน</p>
+    <div class="bgrid">
+      <div class="preview">
+        <div id="avatar" class="avatar"></div>
+        <div class="ptitle"><span id="pname">ชื่อลูก</span><br><small>กับดาวน้อยที่กลัวมืด</small></div>
+      </div>
+      <form id="opts" class="opts" autocomplete="off">
+        <label>ชื่อเล่นของลูก (ที่จะได้ยินในเรื่อง)<input name="name" maxlength="20" placeholder="เช่น ข้าวหอม, น้องภูผา" required></label>
+        <label>คำอ่าน (ถ้าชื่ออ่านได้หลายแบบ) <input name="say" maxlength="30" placeholder="เช่น ภู-ผา, เอวา (อ่านว่า เอ-ว้า)"></label>
+        <fieldset><legend>เป็น</legend><div class="chips" data-k="kid">
+          <button type="button" data-v="girl">เด็กผู้หญิง</button><button type="button" data-v="boy">เด็กผู้ชาย</button><button type="button" data-v="any">ไม่ระบุ</button></div></fieldset>
+        <fieldset><legend>ทรงผม</legend><div class="chips" data-k="hair">
+          <button type="button" data-v="short">สั้น</button><button type="button" data-v="bob">บ๊อบ</button><button type="button" data-v="pigtails">มัดสองข้าง</button><button type="button" data-v="long">ยาว</button><button type="button" data-v="curly">หยิก</button><button type="button" data-v="bun">มวยจุก</button></div></fieldset>
+        <fieldset><legend>สีผม</legend><div class="chips" data-k="hairColor">
+          <button type="button" data-v="black">ดำ</button><button type="button" data-v="brown">น้ำตาล</button></div></fieldset>
+        <fieldset><legend>สีผิว</legend><div class="chips sw" data-k="skin">
+          <button type="button" data-v="0" style="--c:#F7DCC6" aria-label="ผิวขาว"></button><button type="button" data-v="1" style="--c:#EBC39F" aria-label="ผิวสองสี"></button><button type="button" data-v="2" style="--c:#D29C72" aria-label="ผิวแทน"></button><button type="button" data-v="3" style="--c:#A46B47" aria-label="ผิวคล้ำ"></button></div></fieldset>
+        <fieldset><legend>ชุดนอน</legend><div class="chips sw" data-k="pj">
+          <button type="button" data-v="sky" style="--c:#8EC3EC" aria-label="ฟ้า"></button><button type="button" data-v="pink" style="--c:#F3A9C2" aria-label="ชมพู"></button><button type="button" data-v="sun" style="--c:#F5CE68" aria-label="เหลือง"></button><button type="button" data-v="mint" style="--c:#93D7BD" aria-label="เขียวมิ้นต์"></button><button type="button" data-v="lilac" style="--c:#BBA8EA" aria-label="ม่วง"></button></div>
+          <div class="chips" data-k="pattern"><button type="button" data-v="stars">ลายดาว</button><button type="button" data-v="stripes">ลายทาง</button><button type="button" data-v="dots">ลายจุด</button><button type="button" data-v="plain">เรียบ</button></div></fieldset>
+        <fieldset><legend>แว่นตา</legend><div class="chips" data-k="glasses"><button type="button" data-v="0">ไม่ใส่</button><button type="button" data-v="1">ใส่แว่น</button></div></fieldset>
+        <fieldset><legend>ตุ๊กตาสัตว์ตัวโปรด</legend><div class="chips" data-k="pal">
+          <button type="button" data-v="elephant">🐘 ช้าง</button><button type="button" data-v="rabbit">🐰 กระต่าย</button><button type="button" data-v="cat">🐱 แมว</button><button type="button" data-v="bear">🐻 หมี</button><button type="button" data-v="dog">🐶 หมา</button><button type="button" data-v="dino">🦖 ไดโนเสาร์</button></div></fieldset>
+        <fieldset><legend>คนที่กล่อมลูกนอน (ในเรื่องจะเป็นคนกอดลูก)</legend><div class="chips" data-k="carer">
+          <button type="button" data-v="แม่">แม่</button><button type="button" data-v="พ่อ">พ่อ</button><button type="button" data-v="ยาย">ยาย</button><button type="button" data-v="ย่า">ย่า</button><button type="button" data-v="ตา">ตา</button><button type="button" data-v="ปู่">ปู่</button></div>
+          <input name="carerOther" maxlength="16" placeholder="หรือพิมพ์เอง เช่น แม่ปุ๊ก, ป้า"></fieldset>
+      </form>
+    </div>
+  </section>
+
+  <section class="prices" id="buy">
+    <div class="card price">
+      <div class="tag">ยอดนิยม</div>
+      <h3>1 เรื่อง</h3>
+      <div class="amt">฿390</div>
+      <ul>
+        <li>การ์ตูน “<span class="nm">ชื่อลูก</span> กับดาวน้อยที่กลัวมืด” ~4 นาที (MP4 เปิดได้ทั้งมือถือ แท็บเล็ต ทีวี)</li>
+        <li>ไฟล์เสียงอย่างเดียว (MP3) ไว้เปิดตอนปิดไฟ ไม่ต้องดูจอ</li>
+        <li>โปสเตอร์ A4 ตัวการ์ตูนของลูก ไว้ปริ้นติดหัวเตียง</li>
+        <li><b>ส่งภายใน 24 ชม.</b> ทางลิงก์ส่วนตัว</li>
+      </ul>
+      <a class="btn pay" data-p="390" href="#">สั่งเลย ฿390</a>
+    </div>
+    <div class="card price">
+      <h3>2 เรื่อง</h3>
+      <div class="amt">฿690</div>
+      <ul>
+        <li>ทุกอย่างในแบบ 1 เรื่อง</li>
+        <li><b>+ นิทานเรื่องที่ 2 แต่งใหม่สำหรับลูกคนเดียว</b> ตามเรื่องที่บ้านเจออยู่ เช่น ไปโรงเรียนวันแรก ไม่อยากแปรงฟัน กำลังจะมีน้อง</li>
+        <li>เรื่องแรกส่งใน 24 ชม. เรื่องที่ 2 ภายใน 3 วัน</li>
+      </ul>
+      <a class="btn pay alt" data-p="690" href="#">สั่ง 2 เรื่อง ฿690</a>
+    </div>
+  </section>
+  <p class="paynote">จ่ายด้วยบัตร หรือ PromptPay (ผ่าน Stripe) · รายการบนบัตรขึ้นว่า FAFAN · ใบเสร็จจาก Stripe ทางอีเมล</p>
+
+  <section class="card promise">
+    <h2>คำสัญญา</h2>
+    <ul>
+      <li>✅ <b>อ่านชื่อลูกผิด แก้ให้ฟรีจนถูก</b> ถ้าแก้แล้วยังไม่ถูกใจ คืนเงินเต็มจำนวน</li>
+      <li>✅ <b>ส่งไม่ทัน 24 ชม. คืนเงินเต็ม</b></li>
+      <li>✅ แก้ฟรี 1 รอบ (ชื่อ หน้าตาการ์ตูน คนกล่อมนอน)</li>
+    </ul>
+  </section>
+
+  <section class="card how">
+    <h2>สั่งยังไง</h2>
+    <ol>
+      <li>ออกแบบตัวการ์ตูนด้านบน แล้วกดสั่ง</li>
+      <li>จ่ายด้วยบัตรหรือ PromptPay แล้วกด “ส่งรายละเอียด” (ตัวเลือกของคุณใส่ให้แล้ว)</li>
+      <li>รับลิงก์ดาวน์โหลดทางอีเมลภายใน 24 ชม.</li>
+    </ol>
+  </section>
+
+  <section class="card faq">
+    <h2>คำถามที่พบบ่อย</h2>
+    <details><summary>ทำไมไม่ใช้รูปลูก?</summary><p>เพื่อความเป็นส่วนตัวของลูก เราไม่ขอรูป ไม่ขอนามสกุล ไม่ขอชื่อโรงเรียน ขอแค่ชื่อเล่นกับตัวเลือกหน้าตาการ์ตูนเท่านั้น และลบข้อมูลออเดอร์ภายใน 30 วันหลังส่งงาน ไฟล์ของลูกไม่ถูกโพสต์ที่ไหน</p></details>
+    <details><summary>ทำด้วย AI ไหม?</summary><p>ตัวการ์ตูนวาดด้วยโค้ด เสียงเล่าเป็นเสียงสังเคราะห์ (AI) คนเป็นผู้เขียนนิทานและตรวจทุกไฟล์ก่อนส่ง รวมถึงฟังว่าออกเสียงชื่อลูกถูกไหม</p></details>
+    <details><summary>เหมาะกับเด็กอายุเท่าไร?</summary><p>3–6 ขวบเหมาะที่สุด เรื่องอ่อนโยน ไม่มีฉากน่ากลัว จบด้วยการหลับฝันดี</p></details>
+    <details><summary>เปิดดูยังไง?</summary><p>ได้ไฟล์ MP4 ดาวน์โหลดเก็บไว้ได้ตลอด เปิดในมือถือ แท็บเล็ต หรือเสียบทีวี ส่วน MP3 เปิดฟังแบบไม่ต้องดูจอ</p></details>
+    <details><summary>ออกใบกำกับภาษีได้ไหม?</summary><p>ได้ใบเสร็จจาก Stripe ทางอีเมล เรายังไม่ได้จดภาษีมูลค่าเพิ่ม จึงออกใบกำกับภาษีไม่ได้</p></details>
+  </section>
+</main>
+<footer class="wrap foot">นิทานก่อนนอน · fa.fan · ติดต่อ <a href="mailto:saran.pol@gmail.com">saran.pol@gmail.com</a></footer>
+
+<script src="avatar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
