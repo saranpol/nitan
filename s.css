@@ -44,3 +44,4 @@ details { border-top: 1px solid #EDE4CF; padding: 10px 0; } summary { cursor: po
 .closednote { display: none; font-weight: 600; color: #C2562F; font-size: 17px; }
 .closed .closednote { display: block; } .closed .freepv, .closed #pvlink { display: none; }
 .closed .btn.pay { opacity: .45; pointer-events: none; font-size: 0; } .closed .btn.pay::after { content: "ยังไม่เปิดรับออเดอร์"; font-size: 20px; }
+.three { padding-left: 22px; } .three li { margin: 6px 0; } .opts textarea { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 2px solid #E3DAC5; border-radius: 12px; font: 400 16px Kanit, sans-serif; background: #fff; }
