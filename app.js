@@ -35,6 +35,18 @@
   ['name', 'say', 'carerOther'].forEach((k) => { f[k].value = st[k] || ''; f[k].addEventListener('input', () => { st[k] = f[k].value; draw(); }); });
   draw();
 
+  // free name preview (gate round 2: parents pay only after hearing their own child's name): a mailto, no payment
+  const T = { kid: { girl: 'เด็กผู้หญิง', boy: 'เด็กผู้ชาย', any: 'ไม่ระบุ' }, pal: { elephant: 'ช้าง', rabbit: 'กระต่าย', cat: 'แมว', bear: 'หมี', dog: 'หมา', dino: 'ไดโนเสาร์' } };
+  document.getElementById('freepv').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!st.name.trim()) { f.name.focus(); f.name.placeholder = 'ใส่ชื่อเล่นของลูกก่อนนะครับ'; return; }
+    const carer = (st.carerOther || st.carer || 'แม่').trim();
+    const order = { name: st.name.trim(), say: (st.say || '').trim(), kid: st.kid, carer, pal: st.pal, look: look() };
+    hit('preview');
+    const body = ['ขอคลิปตัวอย่างฟรี 15 วินาที', 'ชื่อเล่น: ' + order.name, order.say ? 'คำอ่าน: ' + order.say : '', 'เป็น: ' + T.kid[st.kid], 'ตุ๊กตา: ' + T.pal[st.pal], 'คนกล่อมนอน: ' + carer, '', '(สำหรับระบบ อย่าลบบรรทัดนี้) PREVIEW ' + JSON.stringify(order)].join('\n');
+    location.href = 'mailto:saran.pol@gmail.com?subject=' + encodeURIComponent('ขอตัวอย่างชื่อลูก: ' + order.name) + '&body=' + encodeURIComponent(body);
+  });
+
   // pay
   const CARER = { 'แม่': 'mom', 'พ่อ': 'dad', 'ยาย': 'yai', 'ย่า': 'ya', 'ตา': 'ta', 'ปู่': 'pu' };
   document.querySelectorAll('.pay').forEach((a) => a.addEventListener('click', (e) => {
