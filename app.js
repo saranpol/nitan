@@ -2,7 +2,11 @@
 // Choices stay in this browser (localStorage) and travel to paid.html; nothing is sent anywhere until the parent
 // presses "send" there (a mailto). Stripe only gets an ASCII code of the look in client_reference_id.
 (function () {
-  const PAY = { '390': 'https://buy.stripe.com/28E9AS80y52v4qB80v4ZG0c', '690': 'https://buy.stripe.com/4gM14m1Ca3Yr9KVa8D4ZG0d' };   // Stripe Payment Links (FaFan), filled at publish time
+  const PAY = { '390': 'PAY390_URL', '690': 'PAY690_URL' };   // Stripe Payment Links (FaFan), filled at publish time
+  // Orders closed (10 Dec: the cold-parent gate said NO in all 3 rounds; Payment Links deactivated). publish_site.py fills
+  // the links only while ~/.config/aitoldyou/clients/nitan/stripe_links.tsv exists; without it the page is a demo.
+  const OPEN = /^https:/.test(PAY['390']);
+  if (!OPEN) document.documentElement.classList.add('closed');
   const q = new URLSearchParams(location.search);
   const hit = (e) => { try { if (q.has('nc')) return; const k = 'n_' + e; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); fetch('https://abacus.jasoncameron.dev/hit/fafan-nitan/' + e, { keepalive: true }).catch(() => {}); } catch (_) {} };
   hit('open');
@@ -51,6 +55,7 @@
   const CARER = { 'แม่': 'mom', 'พ่อ': 'dad', 'ยาย': 'yai', 'ย่า': 'ya', 'ตา': 'ta', 'ปู่': 'pu' };
   document.querySelectorAll('.pay').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
+    if (!OPEN) return;
     if (!st.name.trim()) { document.getElementById('build').scrollIntoView({ behavior: 'smooth' }); f.name.focus(); f.name.placeholder = 'ใส่ชื่อเล่นของลูกก่อนนะครับ'; return; }
     st.pkg = a.dataset.p; st.at = new Date().toISOString(); localStorage.setItem('nitan', JSON.stringify(st));
     const code = ['v1', st.kid, st.hair, st.hairColor, 's' + st.skin, st.pj, st.pattern, 'g' + st.glasses, st.pal, st.carerOther ? 'other' : (CARER[st.carer] || 'other'), 'p' + st.pkg].join('_');
