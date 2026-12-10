@@ -16,7 +16,7 @@
   <div class="card" style="text-align:center"><div id="avatar" class="avatar" style="max-width:260px;margin:0 auto;background:linear-gradient(#141B44,#2B3576);border-radius:16px;padding:8px"></div></div>
   <form id="f" class="card form">
     <label>ชื่อเล่นของลูก<input name="name" maxlength="20" required></label>
-    <label>คำอ่าน (ถ้ามี)<input name="say" maxlength="30"></label>
+    <label>อ่านว่า (ไม่บังคับ เช่น ข้าว-หอม)<input name="say" maxlength="30"></label>
     <label>คนที่กล่อมลูกนอน<input name="carer" maxlength="16"></label>
     <div class="summary" id="sum"></div>
     <label style="margin-top:12px">ฝากบอกเพิ่ม (ไม่บังคับ เช่น เรื่องที่ 2 อยากให้เป็นเรื่องอะไร)<textarea name="note" rows="3" maxlength="400"></textarea></label>
@@ -44,7 +44,7 @@
     e.preventDefault();
     const v = (k) => (f[k].value || '').trim();
     const order = { name: v('name'), say: v('say'), kid: d.kid, carer: v('carer') || 'แม่', pal: d.pal, look: { skin: +d.skin, hair: d.hair, hairColor: d.hairColor, pj: d.pj, pattern: d.pattern, glasses: d.glasses === '1' }, pkg: pkg, paid: q.get('s') || '' };
-    const body = ['ชื่อเล่น: ' + order.name, order.say ? 'คำอ่าน: ' + order.say : '', 'คนกล่อมนอน: ' + order.carer, 'หน้าตา: ' + looks(), 'แพ็กเกจ: ' + (PK[pkg] || pkg), 'รหัสชำระเงิน: ' + v('paid'), v('note') ? 'ฝากบอก: ' + v('note') : '', '', '(สำหรับระบบ อย่าลบบรรทัดนี้) ORDER ' + JSON.stringify(order)].filter((x, i) => x || i > 6).join('\n');
+    const body = ['ชื่อเล่น: ' + order.name, order.say ? 'อ่านว่า: ' + order.say : '', 'คนกล่อมนอน: ' + order.carer, 'หน้าตา: ' + looks(), 'แพ็กเกจ: ' + (PK[pkg] || pkg), 'รหัสชำระเงิน: ' + v('paid'), v('note') ? 'ฝากบอก: ' + v('note') : '', '', '(สำหรับระบบ อย่าลบบรรทัดนี้) ORDER ' + JSON.stringify(order)].filter((x, i) => x || i > 6).join('\n');
     location.href = 'mailto:saran.pol@gmail.com?subject=' + encodeURIComponent('นิทานก่อนนอน: ' + order.name + ' (' + (PK[pkg] || pkg) + ')') + '&body=' + encodeURIComponent(body);
   });
 })();
