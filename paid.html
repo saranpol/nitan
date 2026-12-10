@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ชำระเงินแล้ว · นิทานก่อนนอน ที่ลูกเป็นพระเอก</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Mali:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+<main class="wrap" style="max-width:640px;padding-top:28px">
+  <div style="font-size:54px">✅</div>
+  <h1 style="font-size:32px;margin:6px 0">ชำระเงินแล้ว ขอบคุณครับ</h1>
+  <p>ขั้นสุดท้าย (1 นาที): ตรวจรายละเอียดของลูก แล้วกด <b>“ส่งรายละเอียดทางอีเมล”</b> แอปอีเมลจะเปิดขึ้นพร้อมข้อความที่กรอกให้แล้ว กดส่งได้เลย เราจะส่งลิงก์การ์ตูนกลับไปที่อีเมลนั้นภายใน 24 ชม.</p>
+  <div class="card" style="text-align:center"><div id="avatar" class="avatar" style="max-width:260px;margin:0 auto;background:linear-gradient(#141B44,#2B3576);border-radius:16px;padding:8px"></div></div>
+  <form id="f" class="card form">
+    <label>ชื่อเล่นของลูก<input name="name" maxlength="20" required></label>
+    <label>คำอ่าน (ถ้ามี)<input name="say" maxlength="30"></label>
+    <label>คนที่กล่อมลูกนอน<input name="carer" maxlength="16"></label>
+    <div class="summary" id="sum"></div>
+    <label style="margin-top:12px">ฝากบอกเพิ่ม (ไม่บังคับ เช่น เรื่องที่ 2 อยากให้เป็นเรื่องอะไร)<textarea name="note" rows="3" maxlength="400"></textarea></label>
+    <input type="hidden" name="paid">
+    <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer">ส่งรายละเอียดทางอีเมล</button>
+  </form>
+  <p class="paynote">เราขอแค่ชื่อเล่นกับตัวเลือกหน้าตาการ์ตูน ไม่ต้องส่งรูปลูก · ลบข้อมูลภายใน 30 วันหลังส่งงาน · รายการบนบัตรขึ้นว่า FAFAN · ถ้าปิดหน้านี้ไปก่อน ตอบกลับอีเมลใบเสร็จจาก Stripe พร้อมชื่อเล่นลูกได้เลย</p>
+</main>
+<script src="avatar.js"></script>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search), f = document.getElementById('f');
+  let st = {}; try { st = JSON.parse(localStorage.getItem('nitan') || '{}'); } catch (_) {}
+  const pkg = q.get('p') || st.pkg || '390';
+  const PK = { '390': '1 เรื่อง ฿390', '690': '2 เรื่อง ฿690' };
+  const T = { kid: { girl: 'เด็กผู้หญิง', boy: 'เด็กผู้ชาย', any: 'ไม่ระบุ' }, hair: { short: 'สั้น', bob: 'บ๊อบ', pigtails: 'มัดสองข้าง', long: 'ยาว', curly: 'หยิก', bun: 'มวยจุก' }, hairColor: { black: 'ดำ', brown: 'น้ำตาล' }, skin: ['ขาว', 'สองสี', 'แทน', 'คล้ำ'], pj: { sky: 'ฟ้า', pink: 'ชมพู', sun: 'เหลือง', mint: 'มิ้นต์', lilac: 'ม่วง' }, pattern: { stars: 'ลายดาว', stripes: 'ลายทาง', dots: 'ลายจุด', plain: 'เรียบ' }, pal: { elephant: 'ช้าง', rabbit: 'กระต่าย', cat: 'แมว', bear: 'หมี', dog: 'หมา', dino: 'ไดโนเสาร์' } };
+  const d = Object.assign({ kid: 'any', hair: 'short', hairColor: 'black', skin: '1', pj: 'sky', pattern: 'stars', glasses: '0', pal: 'elephant', carer: 'แม่' }, st);
+  f.name.value = d.name || ''; f.say.value = d.say || ''; f.carer.value = d.carerOther || d.carer || 'แม่';
+  f.paid.value = (q.get('s') || 'ไม่มีรหัส') + ' (' + (PK[pkg] || pkg) + ')';
+  document.getElementById('avatar').innerHTML = window.nitanAvatarSVG({ skin: +d.skin, hair: d.hair, hairColor: d.hairColor, pj: d.pj, pattern: d.pattern, glasses: d.glasses === '1' }, d.pal);
+  const looks = () => [T.kid[d.kid], 'ผม' + T.hair[d.hair] + ' สี' + T.hairColor[d.hairColor], 'ผิว' + T.skin[+d.skin], 'ชุดนอนสี' + T.pj[d.pj] + ' ' + T.pattern[d.pattern], d.glasses === '1' ? 'ใส่แว่น' : 'ไม่ใส่แว่น', 'ตุ๊กตา' + T.pal[d.pal]].join(' · ');
+  document.getElementById('sum').textContent = 'แพ็กเกจ: ' + (PK[pkg] || pkg) + ' · ' + looks();
+  try { if (!sessionStorage.getItem('n_paid')) { sessionStorage.setItem('n_paid', 1); fetch('https://abacus.jasoncameron.dev/hit/fafan-nitan/paid' + pkg, { keepalive: true }).catch(() => {}); } } catch (_) {}
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (k) => (f[k].value || '').trim();
+    const order = { name: v('name'), say: v('say'), kid: d.kid, carer: v('carer') || 'แม่', pal: d.pal, look: { skin: +d.skin, hair: d.hair, hairColor: d.hairColor, pj: d.pj, pattern: d.pattern, glasses: d.glasses === '1' }, pkg: pkg, paid: q.get('s') || '' };
+    const body = ['ชื่อเล่น: ' + order.name, order.say ? 'คำอ่าน: ' + order.say : '', 'คนกล่อมนอน: ' + order.carer, 'หน้าตา: ' + looks(), 'แพ็กเกจ: ' + (PK[pkg] || pkg), 'รหัสชำระเงิน: ' + v('paid'), v('note') ? 'ฝากบอก: ' + v('note') : '', '', '(สำหรับระบบ อย่าลบบรรทัดนี้) ORDER ' + JSON.stringify(order)].filter((x, i) => x || i > 6).join('\n');
+    location.href = 'mailto:saran.pol@gmail.com?subject=' + encodeURIComponent('นิทานก่อนนอน: ' + order.name + ' (' + (PK[pkg] || pkg) + ')') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
