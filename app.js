@@ -2,7 +2,7 @@
 // Choices stay in this browser (localStorage) and travel to paid.html; nothing is sent anywhere until the parent
 // presses "send" there (a mailto). Stripe only gets an ASCII code of the look in client_reference_id.
 (function () {
-  const PAY = { '390': 'PAY390_URL', '690': 'PAY690_URL' };   // Stripe Payment Links (FaFan), filled at publish time
+  const PAY = { '390': 'https://buy.stripe.com/28E9AS80y52v4qB80v4ZG0c', '690': 'https://buy.stripe.com/4gM14m1Ca3Yr9KVa8D4ZG0d' };   // Stripe Payment Links (FaFan), filled at publish time
   const q = new URLSearchParams(location.search);
   const hit = (e) => { try { if (q.has('nc')) return; const k = 'n_' + e; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); fetch('https://abacus.jasoncameron.dev/hit/fafan-nitan/' + e, { keepalive: true }).catch(() => {}); } catch (_) {} };
   hit('open');
