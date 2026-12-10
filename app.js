@@ -43,7 +43,7 @@
     const carer = (st.carerOther || st.carer || 'แม่').trim();
     const order = { name: st.name.trim(), say: (st.say || '').trim(), kid: st.kid, carer, pal: st.pal, look: look() };
     hit('preview');
-    const body = ['ขอคลิปตัวอย่างฟรี 15 วินาที', 'ชื่อเล่น: ' + order.name, order.say ? 'คำอ่าน: ' + order.say : '', 'เป็น: ' + T.kid[st.kid], 'ตุ๊กตา: ' + T.pal[st.pal], 'คนกล่อมนอน: ' + carer, '', '(สำหรับระบบ อย่าลบบรรทัดนี้) PREVIEW ' + JSON.stringify(order)].join('\n');
+    const body = ['ขอคลิปตัวอย่างฟรี 15 วินาที', 'ชื่อเล่น: ' + order.name, order.say ? 'อ่านว่า: ' + order.say : '', 'เป็น: ' + T.kid[st.kid], 'ตุ๊กตา: ' + T.pal[st.pal], 'คนกล่อมนอน: ' + carer, '', '(สำหรับระบบ อย่าลบบรรทัดนี้) PREVIEW ' + JSON.stringify(order)].join('\n');
     location.href = 'mailto:saran.pol@gmail.com?subject=' + encodeURIComponent('ขอตัวอย่างชื่อลูก: ' + order.name) + '&body=' + encodeURIComponent(body);
   });
 
